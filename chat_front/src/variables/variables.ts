@@ -1,1 +1,1 @@
-export const url = "http://10.152.131.56:80/"//"http://localhost:8000/"//
+export const url ="http://10.152.131.56:80/" //"http://localhost:8000/"

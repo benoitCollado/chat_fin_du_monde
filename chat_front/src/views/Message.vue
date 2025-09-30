@@ -67,16 +67,6 @@
           ← Retour
         </button>
       </div>
-
-      <!-- Historique des messages -->
-      <div class="bg-gray-50 border rounded p-2 mb-2 max-h-64 overflow-y-auto">
-        <div v-for="(msg, i) in messages" :key="i" class="mb-2">
-          <span class="font-semibold text-sm">{{ msg.sender }}</span>
-          <p class="bg-white border rounded p-2 text-sm">{{ msg.content }}</p>
-        </div>
-      </div>
-
-      <!-- Envoi d'un message -->
       <textarea
         v-model="message"
         placeholder="Votre message..."
@@ -89,6 +79,17 @@
       >
         Envoyer
       </button>
+
+      <!-- Historique des messages -->
+      <div class="bg-gray-50 border rounded p-2 mb-2 max-h-64 overflow-y-auto">
+        <div v-for="(msg, i) in [...messages].reverse()" :key="i" class="mb-2">
+          <span class="font-semibold text-sm">{{ msg.sender }}</span>
+          <p class="bg-white border rounded p-2 text-sm">{{ msg.content }}</p>
+        </div>
+      </div>
+
+      <!-- Envoi d'un message -->
+      
     </div>
 
     <p v-if="roomStore.error" class="text-red-500 mt-2">{{ roomStore.error }}</p>
